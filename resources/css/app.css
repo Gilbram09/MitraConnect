@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Landing page scroll-reveal. The 'reveal-ready' class is only ever added by
+   app.js right before it starts observing, so if that script never runs,
+   elements stay at their default (visible) state instead of hidden forever. */
+[data-reveal].reveal-ready {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-reveal].reveal-ready.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal].reveal-ready {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Admin panel: pure-CSS fade-in on page load. No JS dependency, so unlike
+   the reveal system above there is no risk of content staying invisible. */
+@keyframes admin-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-fade-in {
+    animation: admin-fade-in 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-fade-in {
+        animation: none;
+    }
+}
+
+/* Testimonial carousel: fills the active dot's progress bar over the same
+   duration as the auto-advance interval. */
+@keyframes testimonial-progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.testimonial-progress-fill {
+    animation: testimonial-progress 3s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-progress-fill {
+        animation: none;
+        transform: scaleX(1);
+    }
+}

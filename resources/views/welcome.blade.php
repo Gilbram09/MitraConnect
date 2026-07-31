@@ -1,0 +1,10 @@
+<x-landing-layout>
+    @include('landing.hero')
+    @include('landing.about')
+    @include('landing.benefits')
+    @include('landing.services')
+    @include('landing.steps')
+    @include('landing.testimonials')
+    @include('landing.faq')
+    @include('landing.contact')
+</x-landing-layout>
